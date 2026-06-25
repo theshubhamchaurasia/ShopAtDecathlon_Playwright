@@ -9,13 +9,13 @@ const test = base.extend({
         await use(new LoginPage(page))
     },
     storePage: async function({page}, use){
-        use(new StorePage(page))
+        await use(new StorePage(page))
     },
     productPage: async function({page}, use){
-        use(new ProductPage(page))
+        await use(new ProductPage(page))
     },
     utils: async function({page}, use){
-        use(new Utils(page))
+        await use(new Utils(page))
     },
 })
 
