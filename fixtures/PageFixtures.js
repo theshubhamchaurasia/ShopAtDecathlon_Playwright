@@ -2,6 +2,7 @@ const {LoginPage} = require('../pageObjects/LoginPage')
 const {StorePage} = require('../pageObjects/StorePage')
 const {ProductPage} = require('../pageObjects/ProductPage')
 const {Utils} = require('../pageObjects/Utils')
+const {GoogleMaps} = require('../pageObjects/GoogleMaps')
 const {test:base} = require('@playwright/test')
 
 const test = base.extend({
@@ -17,6 +18,10 @@ const test = base.extend({
     utils: async function({page}, use){
         await use(new Utils(page))
     },
+    googleMaps: async function({page}, use){
+        await use(new GoogleMaps(page))
+    }
+
 })
 
 module.exports = {test}

@@ -1,7 +1,9 @@
 const { error } = require("node:console");
-const { utilPOM } = require("./Utils");
-class ProductPage {
+const { Utils } = require("./Utils");
+
+class ProductPage extends Utils {
   constructor(page) {
+    super(page)
     this.page = page;
     this.deliverDetails = page.locator("li.flex.gap-2").locator("div").nth(1);
     this.smallSize = page.getByRole("button", { name: "Select size S" });
@@ -12,9 +14,9 @@ class ProductPage {
   }
 
   async checkProductDeliveryDetails(pinCode) {
-    await utilPOM.selectDeliveryLocation(pinCode);
+    await this.selectDeliveryLocation(pinCode);
     await this.deliverDetails.scrollIntoViewIfNeeded();
-    return await this.deliverDetails.allTextContent();
+    return await this.deliverDetails.textContent();
   }
 
   async selectProductSize(size) {

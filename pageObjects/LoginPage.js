@@ -1,5 +1,7 @@
 const { expect } = require("@playwright/test");
-class LoginPage {
+const { Utils } = require("./Utils");
+
+class LoginPage extends Utils {
   constructor(page) {
     this.page = page
     this.emailTextBox = page.getByPlaceholder("Email");

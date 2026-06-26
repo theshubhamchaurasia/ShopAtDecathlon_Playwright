@@ -3,7 +3,10 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "pinCodeTestCases": "npx playwright test --grep=@deliverAddress --config=playwright.configInUse.js --project=chromium",
+    "regressionRun": "npx playwright test --grep=@regression --config=playwright.configInUse.js --project=chromium"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
