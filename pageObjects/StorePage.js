@@ -26,7 +26,7 @@ class StorePage extends Utils {
   }
   async storeOpenOrClosed(city) {
     await this.searchDecathlonStoreLocation(city);
-    await this.page.waitForLoadState("networkidle");
+    await this.page.waitForLoadState("domcontentloaded");
     return await this.storeIsOpenOrClose.textContent();
   }
   async getStoreRoute(sourcePoint){

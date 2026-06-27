@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "pinCodeTestCases": "npx playwright test --grep=@deliverAddress --config=playwright.configInUse.js --project=chromium",
-    "regressionRun": "npx playwright test --grep=@regression --config=playwright.configInUse.js --project=chromium"
+    "regressionRun": "npx playwright test --grep=@regression --config=playwright.configInUse.js --project=chromium",
+    "myStoreTestCases": "npx playwright test --grep=@myStore --config=playwright.configInUse.js --project=chromium"
   },
   "keywords": [],
   "author": "",
